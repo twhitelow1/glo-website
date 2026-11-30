@@ -50,19 +50,25 @@
   },
   {
    "name": "Baily Bellamy",
-   "credentials": "",
-   "title": "Aesthetics &amp; Wellness Provider",
+   "credentials": "APRN, FNP-C",
+   "title": "Lead Injector",
    "locations": [
     "Ocala",
     "Palatka"
    ],
    "focus": [
     "Injectables &amp; filler",
+    "Lip restoration &amp; enhancement",
     "Liquid rhinoplasty",
-    "Everesse &amp; laser treatments",
-    "Medical weight loss &amp; peptides"
+    "Medical weight loss &amp; peptides",
+    "Everesse &amp; laser treatments"
    ],
-   "bio": [],
+   "bio": [
+    "Baily Bellamy, APRN, FNP-C, is GLO&rsquo;s Lead Injector. With over a year of experience in aesthetics, she loves the artistry behind injectables, and her approach focuses on restoring balance, symmetry and harmony while keeping your natural features in mind.",
+    "Baily holds specialty certifications in cleft lip and scar treatment, with a special interest in lip restoration, advanced lip enhancement and nonsurgical rhinoplasty. She believes no two clients are the same and that great results start with a good consultation, so she takes time to understand your goals and build a thoughtful plan with you.",
+    "Outside of aesthetics, Baily works one-on-one with clients on weight management and peptide therapy, creating individualized plans that support their overall wellness goals.",
+    "When she&rsquo;s not in the treatment room, you&rsquo;ll probably find her painting by the lake, spending time with family and her two pups, or hunting down her next favorite restaurant. She&rsquo;s a huge foodie, and if there&rsquo;s a sweet treat around, she&rsquo;ll find it."
+   ],
    "photo": "/assets/team/baily-bellamy-injector-ocala-fl.webp",
    "book": {
     "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/16",
