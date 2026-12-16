@@ -22,7 +22,8 @@
    "photo": "/assets/team/mckenzie-mccalla-aprn-ocala-fl.webp",
    "book": {
     "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/19"
-   }
+   },
+   "hidden": true
   },
   {
    "name": "Sundee Bass",
@@ -73,7 +74,8 @@
    "book": {
     "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/16",
     "Palatka": "https://gloocala.janeapp.com/locations/palatka-location-glo-aesthetics-wellness-lounge/book#/staff_member/16"
-   }
+   },
+   "hidden": true
   }
  ],
  "founder": {
@@ -95,7 +97,8 @@
  "staff": [
   {
    "name": "Jared Schappert",
-   "title": "Executive Assistant"
+   "title": "Executive Assistant",
+   "hidden": true
   },
   {
    "name": "Macin",
@@ -108,5 +111,6 @@
   "width": 1000,
   "height": 1851,
   "alt": "GLO injectors Baily Bellamy and McKenzie McCalla, who provide Xeomin, Daxxify and filler in Ocala, FL"
- }
+ },
+ "source_note_hidden": "Dec 16, 2026: Todd asked to hide Jared, Baily and McKenzie from the staff listings. Set \"hidden\": false to show someone again."
 }

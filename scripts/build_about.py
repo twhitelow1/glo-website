@@ -7,6 +7,28 @@ from glo_page import *  # noqa
 
 _t = json.load(open('content/team.json'))
 team, founder, group, staff = _t['team'], _t['founder'], _t['group_photo'], _t.get('staff', [])
+def _names(ms):
+    n = [m['name'].split()[0] for m in ms]
+    return n[0] if len(n) == 1 else ', '.join(n[:-1]) + ' and ' + n[-1]
+
+
+def _who_sees():
+    loc = lambda c: f'<a href="/locations/{c.lower()}" style="color:#B8894F;">{c}</a>'
+    oc = [m for m in team if 'Ocala' in m['locations']]
+    pa = [m for m in team if 'Palatka' in m['locations']]
+    verb = lambda ms: 'sees' if len(ms) == 1 else 'see'
+    if oc == pa:
+        out = [f'{_names(oc)} {verb(oc)} clients in both {loc("Ocala")} and {loc("Palatka")}.']
+    else:
+        out = [f'{_names(ms)} {verb(ms)} clients in {loc(c)}.' for c, ms in (('Ocala', oc), ('Palatka', pa)) if ms]
+    lead = 'Each has her own focus, so you can book with the person whose expertise fits your goals, or let us match you at your consultation. ' if len(team) > 1 else 'Book online, or let us match you at your consultation. '
+    return lead + ' '.join(out)
+
+
+# People marked "hidden" in content/team.json stay in the file but are left off the site.
+team = [m for m in team if not m.get('hidden')]
+staff = [x for x in staff if not x.get('hidden')]
+WHO_SEES = _who_sees()
 PATH, URL = '/about', SITE + '/about'
 IMG_HERO = SITE + json.load(open('content/team.json'))['group_photo']['jpg']
 HERO_SRC = '/assets/ocala/lounge.webp'
@@ -103,7 +125,7 @@ body += f'''
       <div style="max-width:760px;margin-bottom:40px;">
         {eyebrow('OUR TEAM')}
         <h2 class="glo-h2" style="font-size:40px;line-height:1.2;color:#221F1B;margin-bottom:12px;">Who will I see at GLO?</h2>
-        <p style="font-size:17px;line-height:1.7;color:#5C574E;margin:0;">You&rsquo;ll be cared for by licensed providers who take time to listen. Each has her own focus, so you can book with the person whose expertise fits your goals, or let us match you at your consultation. McKenzie, Sundee and Baily all see clients in <a href="/locations/ocala" style="color:#B8894F;">Ocala</a>; Sundee and Baily also see clients in <a href="/locations/palatka" style="color:#B8894F;">Palatka</a>.</p>
+        <p style="font-size:17px;line-height:1.7;color:#5C574E;margin:0;">You&rsquo;ll be cared for by licensed providers who take time to listen. {WHO_SEES}</p>
       </div>
       <div class="tm-grid">{''.join(member(m) for m in team)}
       </div>
@@ -146,12 +168,15 @@ def _names(ms):
 def providers_by_location():
     oc = [m for m in team if 'Ocala' in m['locations']]
     pa = [m for m in team if 'Palatka' in m['locations']]
-    return (f'{_names(oc)} {"see" if len(oc) > 1 else "sees"} clients at our Ocala location. {_names(pa)} also '
-            f'{"see" if len(pa) > 1 else "sees"} clients at our Palatka location. Each provider&rsquo;s profile above shows where to book with them.')
+    if oc == pa:
+        lead = f'{_names(oc)} {"see" if len(oc) > 1 else "sees"} clients at both our Ocala and Palatka locations.'
+    else:
+        lead = ' '.join(f'{_names(ms)} {"see" if len(ms) > 1 else "sees"} clients at our {c} location.' for c, ms in (('Ocala', oc), ('Palatka', pa)) if ms)
+    return lead + ' You can book online for either location, or call 352-559-8034 and we&rsquo;ll match you.'
 
 FAQ = [
     ('Who founded GLO Aesthetics + Wellness Lounge?', 'GLO Aesthetics + Wellness Lounge was founded by Renee Porter. GLO has two Florida locations, in Ocala and Palatka, with a licensed team working under the direction of a Florida-licensed Medical Director.'),
-    ('Who performs treatments at GLO?', 'Treatments are performed by GLO&rsquo;s licensed team &mdash; including a board-certified family nurse practitioner, medical estheticians and aestheticians &mdash; under the direction of our Florida-licensed Medical Director.'),
+    ('Who performs treatments at GLO?', 'Treatments are performed by GLO&rsquo;s licensed providers under the direction of our Florida-licensed Medical Director, who reviews and signs off on charts.'),
     ('Which providers work at each GLO location?', providers_by_location()),
     ('Can I choose my provider?', 'Yes. You can book with a specific team member through our online booking, or book a consultation and we&rsquo;ll match you with the provider whose focus fits your goals.'),
     ('Do you have a Medical Director?', 'Yes. All aesthetic, injectable, laser, energy-based and medical wellness services at GLO are performed under the direction of a Florida-licensed Medical Director, in line with Florida Board of Medicine requirements for medical spas.'),

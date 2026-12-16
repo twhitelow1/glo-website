@@ -13,7 +13,7 @@ import re
 
 SITE = 'https://gloocala.com'
 data = json.load(open('content/team.json'))
-TEAM = data['team']
+TEAM = [m for m in data['team'] if not m.get('hidden')]  # "hidden" people stay in team.json but are left off the site
 WORDS = {1: 'One', 2: 'Two', 3: 'Three', 4: 'Four', 5: 'Five', 6: 'Six'}
 START, END = '  <!-- ===================== LOCATION TEAM ===================== -->', '  <!-- /LOCATION TEAM -->'
 
@@ -55,18 +55,24 @@ def faq_answer(city):
     a = f'{names(ms)} see{"s" if len(ms) == 1 else ""} clients at our {city} location. '
     other = 'Palatka' if city == 'Ocala' else 'Ocala'
     shared = [m for m in ms if other in m['locations']]
-    if shared and len(shared) == len(ms):
+    if shared and len(ms) == 1:
+        a += f'{ms[0]["name"].split()[0]} also sees clients in {other}. '
+    elif shared and len(shared) == len(ms):
         a += f'{"Both" if len(ms) == 2 else "All of them"} also see clients in {other}. '
     elif shared:
         a += f'{names(shared)} also see{"s" if len(shared) == 1 else ""} clients in {other}. '
-    return a + f'You can book any of them online for {city}, or call 352-559-8034 and we&rsquo;ll match you.'
+    return a + f'You can book {"any of them online" if len(ms) > 1 else "online"} for {city}, or call 352-559-8034 and we&rsquo;ll match you.'
 
 
 def section(city):
     ms = at(city)
-    intro = (f'Every {city} visit is with a licensed GLO provider who takes time to listen. '
-             f'{WORDS[len(ms)]} of our team see clients here &mdash; book with the person whose focus fits your goals, '
-             f'or let us match you at your consultation.')
+    if len(ms) == 1:
+        intro = (f'Every {city} visit is with a licensed GLO provider who takes time to listen. '
+                 f'{ms[0]["name"]} sees clients here &mdash; book online, or let us match you at your consultation.')
+    else:
+        intro = (f'Every {city} visit is with a licensed GLO provider who takes time to listen. '
+                 f'{WORDS[len(ms)]} of our team see clients here &mdash; book with the person whose focus fits your goals, '
+                 f'or let us match you at your consultation.')
     return f'''{START}
   <section id="team" style="width:100%;background:{"#F3F0EA" if city == "Palatka" else "#FAF9F6"};scroll-margin-top:130px;">
     <div class="glo-container" style="max-width:1140px;margin:0 auto;padding:90px 48px;">
