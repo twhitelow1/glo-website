@@ -15,12 +15,8 @@ def _names(ms):
 def _who_sees():
     loc = lambda c: f'<a href="/locations/{c.lower()}" style="color:#B8894F;">{c}</a>'
     oc = [m for m in team if 'Ocala' in m['locations']]
-    pa = [m for m in team if 'Palatka' in m['locations']]
     verb = lambda ms: 'sees' if len(ms) == 1 else 'see'
-    if oc == pa:
-        out = [f'{_names(oc)} {verb(oc)} clients in both {loc("Ocala")} and {loc("Palatka")}.']
-    else:
-        out = [f'{_names(ms)} {verb(ms)} clients in {loc(c)}.' for c, ms in (('Ocala', oc), ('Palatka', pa)) if ms]
+    out = [f'{_names(oc)} {verb(oc)} clients in {loc("Ocala")}.']
     lead = 'Each has her own focus, so you can book with the person whose expertise fits your goals, or let us match you at your consultation. ' if len(team) > 1 else 'Book online, or let us match you at your consultation. '
     return lead + ' '.join(out)
 
@@ -33,9 +29,9 @@ PATH, URL = '/about', SITE + '/about'
 IMG_HERO = SITE + json.load(open('content/team.json'))['group_photo']['jpg']
 HERO_SRC = '/assets/ocala/lounge.webp'
 TITLE = 'About GLO Med Spa in Ocala, FL | Meet Our Team | GLO'
-META = 'Meet the licensed team at GLO Aesthetics + Wellness Lounge in Ocala and Palatka, FL: nurse practitioners, medical estheticians and aestheticians.'
+META = 'Meet the licensed team at GLO Aesthetics + Wellness Lounge in Ocala, FL: nurse practitioners, medical estheticians and aestheticians. Book a visit.'
 
-answer = ('GLO Aesthetics + Wellness Lounge is a medical aesthetics and wellness med spa in Ocala and Palatka, FL. '
+answer = ('GLO Aesthetics + Wellness Lounge is a medical aesthetics and wellness med spa in Ocala, FL. '
           'Our team of nurse practitioners, medical estheticians and aestheticians works under the direction of a Florida-licensed '
           'Medical Director, and every plan starts with a no-pressure consultation where we listen first.')
 
@@ -167,20 +163,16 @@ def _names(ms):
 
 def providers_by_location():
     oc = [m for m in team if 'Ocala' in m['locations']]
-    pa = [m for m in team if 'Palatka' in m['locations']]
-    if oc == pa:
-        lead = f'{_names(oc)} {"see" if len(oc) > 1 else "sees"} clients at both our Ocala and Palatka locations.'
-    else:
-        lead = ' '.join(f'{_names(ms)} {"see" if len(ms) > 1 else "sees"} clients at our {c} location.' for c, ms in (('Ocala', oc), ('Palatka', pa)) if ms)
-    return lead + ' You can book online for either location, or call 352-559-8034 and we&rsquo;ll match you.'
+    lead = f'{_names(oc)} {"see" if len(oc) > 1 else "sees"} clients at our Ocala location.'
+    return lead + ' You can book online, or call 352-559-8034 and we&rsquo;ll match you.'
 
 FAQ = [
-    ('Who founded GLO Aesthetics + Wellness Lounge?', 'GLO Aesthetics + Wellness Lounge was founded by Renee Porter. GLO has two Florida locations, in Ocala and Palatka, with a licensed team working under the direction of a Florida-licensed Medical Director.'),
+    ('Who founded GLO Aesthetics + Wellness Lounge?', 'GLO Aesthetics + Wellness Lounge was founded by Renee Porter. GLO is in Ocala, Florida, with a licensed team working under the direction of a Florida-licensed Medical Director.'),
     ('Who performs treatments at GLO?', 'Treatments are performed by GLO&rsquo;s licensed providers under the direction of our Florida-licensed Medical Director, who reviews and signs off on charts.'),
-    ('Which providers work at each GLO location?', providers_by_location()),
+    ('Which providers work at GLO?', providers_by_location()),
     ('Can I choose my provider?', 'Yes. You can book with a specific team member through our online booking, or book a consultation and we&rsquo;ll match you with the provider whose focus fits your goals.'),
     ('Do you have a Medical Director?', 'Yes. All aesthetic, injectable, laser, energy-based and medical wellness services at GLO are performed under the direction of a Florida-licensed Medical Director, in line with Florida Board of Medicine requirements for medical spas.'),
-    ('Where are GLO&rsquo;s locations?', 'GLO has two Florida locations: 1925 SW 18th Ct, Unit 109, Ocala, FL 34471, and 210 St Johns Ave, Palatka, FL 32177. Call 352-559-8034 for either.'),
+    ('Where is GLO located?', 'GLO is at 1925 SW 18th Ct, Unit 109, Ocala, FL 34471. Call 352-559-8034 with any questions.'),
     ('Is the first consultation free?', 'Aesthetic and skincare consultations are free to book online. Some wellness visits, such as weight loss appointments, carry a fee that&rsquo;s shown when you book.'),
 ]
 body += faq_html('About GLO FAQs', FAQ)

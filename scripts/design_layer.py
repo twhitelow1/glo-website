@@ -22,12 +22,12 @@ ACCENTS = {
     'Treatment Questions, Answered': 'Answered',
     'Not sure where to start?': 'start',
     # locations
-    'Ocala, FL': 'Ocala', 'Palatka, FL': 'Palatka', 'Location FAQs': 'FAQs',
-    'Visit Us in Ocala': 'Ocala', 'Visit Us in Palatka': 'Palatka',
-    'Treatments at Our Ocala Location': 'Ocala', 'Treatments at Our Palatka Location': 'Palatka',
+    'Ocala, FL': 'Ocala', 'Location FAQs': 'FAQs',
+    'Visit Us in Ocala': 'Ocala',
+    'Treatments at Our Ocala Location': 'Ocala',
     'Beautiful Skin Looks Different on Everyone': 'Everyone',
-    "Visiting Ocala? Here's What to Know": 'What to Know', "Visiting Palatka? Here's What to Know": 'What to Know',
-    'Our Palatka, FL Location': 'Palatka', 'Our Ocala, FL Location': 'Ocala',
+    "Visiting Ocala? Here's What to Know": 'What to Know',
+    'Our Ocala, FL Location': 'Ocala',
     # memberships, financing
     '3 Reasons Why Patients Love Cherry': 'Love', 'How Does It Work?': 'Work', 'Patient Requirements': 'Requirements',
     'Talk to Us Before You Apply': 'Before You Apply', 'Financing FAQ': 'FAQ',
@@ -52,14 +52,14 @@ ACCENTS = {
 }
 
 MARQUEE_ITEMS = ['Licensed providers', 'Plans built around you', 'Injectables', 'Laser &amp; RF skin care',
-                 'Facials &amp; peels', 'Medical wellness', 'Judgment-free care', 'Ocala &amp; Palatka, FL']
+                 'Facials &amp; peels', 'Medical wellness', 'Judgment-free care', 'Ocala, FL']
 
 FOOTER = '''  <!-- ===================== FOOTER ===================== -->
   <footer id="contact" class="glo-footer">
     <div class="glo-footer-top">
       <div class="glo-footer-brand">
         <a href="/" aria-label="GLO Aesthetics + Wellness Lounge home"><img src="/assets/glo-logo.png" alt="GLO Aesthetics + Wellness Lounge" width="160" height="72" style="height:72px;width:auto;display:block;" loading="lazy"></a>
-        <p>A medical aesthetics &amp; wellness med spa in Ocala and Palatka, FL &mdash; where every plan starts with listening to you.</p>
+        <p>A medical aesthetics &amp; wellness med spa in Ocala, FL &mdash; where every plan starts with listening to you.</p>
         <a href="/#book" class="glo-footer-book">Book a Consultation</a>
       </div>
       <nav aria-label="Treatments">
@@ -87,13 +87,12 @@ FOOTER = '''  <!-- ===================== FOOTER ===================== -->
       <div>
         <h3>Visit Us</h3>
         <div class="glo-footer-loc"><strong><a href="/locations/ocala">Ocala</a></strong><p>1925 SW 18th Ct, Unit 109<br>Ocala, FL 34471<br>Mon, Tue, Thu, Fri&nbsp;9am&ndash;5pm &middot; Wed&nbsp;9am&ndash;6pm<br>Sat &amp; Sun by appointment</p></div>
-        <div class="glo-footer-loc"><strong><a href="/locations/palatka">Palatka</a></strong><p>210 St Johns Ave<br>Palatka, FL 32177</p></div>
         <p style="margin-top:18px;"><a href="tel:+13525598034">352-559-8034</a><br><a href="mailto:info@gloocala.com">info@gloocala.com</a></p>
       </div>
     </div>
     <div class="glo-footer-bottom">
       <span>&copy; 2026 GLO Aesthetics + Wellness Lounge. All rights reserved.</span>
-      <span><a href="/about">About &amp; Team</a> &nbsp;&middot;&nbsp; <a href="/reviews">Reviews</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/#faq">FAQs</a> &nbsp;&middot;&nbsp; <a href="/#book">Book Online</a></span>
+      <span><a href="/about">About &amp; Team</a> &nbsp;&middot;&nbsp; <a href="/reviews">Reviews</a> &nbsp;&middot;&nbsp; <a href="/locations">Location</a> &nbsp;&middot;&nbsp; <a href="/#faq">FAQs</a> &nbsp;&middot;&nbsp; <a href="/#book">Book Online</a></span>
     </div>
     <p class="glo-footer-legal">THE PATIENT AND ANY OTHER PERSON RESPONSIBLE FOR PAYMENT HAS A RIGHT TO REFUSE TO PAY, CANCEL PAYMENT, OR BE REIMBURSED FOR PAYMENT FOR ANY OTHER SERVICE, EXAMINATION, OR TREATMENT THAT IS PERFORMED AS A RESULT OF AND WITHIN 72 HOURS OF RESPONDING TO THE ADVERTISEMENT FOR THE FREE, DISCOUNTED FEE, OR REDUCED FEE SERVICE, EXAMINATION, OR TREATMENT.</p>
   </footer>
@@ -177,7 +176,7 @@ def accent_h2(f, s, keyword=None):
             word = k.group(0) if k else None
         if not word or word not in inner:
             return m.group(0)
-        i = inner.rindex(word) if word in ('Ocala', 'Palatka') else inner.index(word)
+        i = inner.rindex(word) if word == 'Ocala' else inner.index(word)
         return f'<h2{attrs}>{inner[:i]}<span class="glo-accent">{word}</span>{inner[i + len(word):]}</h2>'
     return re.sub(r'<h2([^>]*)>(.*?)</h2>', repl, s, flags=re.S)
 

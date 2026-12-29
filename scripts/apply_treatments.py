@@ -214,7 +214,7 @@ def apply(path, d):
         if sc.get(k):
             node[k] = sc[k]
     node['provider'] = {'@id': BUSINESS_ID}
-    node['areaServed'] = [{'@type': 'City', 'name': 'Ocala'}, {'@type': 'City', 'name': 'Palatka'}]
+    node['areaServed'] = [{'@type': 'City', 'name': 'Ocala'}]
     if price:
         node['offers'] = {'@type': 'Offer', 'url': url, 'priceCurrency': 'USD', 'price': price[0],
                           'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': price[0], 'priceCurrency': 'USD',

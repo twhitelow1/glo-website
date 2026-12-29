@@ -30,8 +30,7 @@
    "credentials": "",
    "title": "Medical Esthetician &amp; Microneedling Specialist",
    "locations": [
-    "Ocala",
-    "Palatka"
+    "Ocala"
    ],
    "focus": [
     "Microneedling",
@@ -45,8 +44,7 @@
    ],
    "photo": "/assets/team/sundee-bass-medical-esthetician-ocala-fl.webp",
    "book": {
-    "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/18",
-    "Palatka": "https://gloocala.janeapp.com/locations/palatka-location-glo-aesthetics-wellness-lounge/book#/staff_member/18"
+    "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/18"
    }
   },
   {
@@ -54,8 +52,7 @@
    "credentials": "APRN, FNP-C",
    "title": "Lead Injector",
    "locations": [
-    "Ocala",
-    "Palatka"
+    "Ocala"
    ],
    "focus": [
     "Injectables &amp; filler",
@@ -72,8 +69,7 @@
    ],
    "photo": "/assets/team/baily-bellamy-injector-ocala-fl.webp",
    "book": {
-    "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/16",
-    "Palatka": "https://gloocala.janeapp.com/locations/palatka-location-glo-aesthetics-wellness-lounge/book#/staff_member/16"
+    "Ocala": "https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/staff_member/16"
    },
    "hidden": true
   }

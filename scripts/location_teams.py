@@ -1,7 +1,7 @@
 """Show who sees clients at each location, from content/team.json (which follows GLO's Jane booking pages).
 
 Adds or refreshes:
-  - a "Who will I see at our <city> location?" team section on locations/ocala.html and locations/palatka.html,
+  - a "Who will I see at our <city> location?" team section on locations/ocala.html,
   - a matching "Which providers see clients in <city>?" FAQ (HTML + FAQPage schema),
   - `employee` links from each location's schema to the Person entries on /about,
   - the provider-by-location copy in the Locations hub's #meet-team section.
@@ -36,15 +36,12 @@ def at(city):
 
 
 def card(m, city):
-    others = [l for l in m['locations'] if l != city]
-    also = f'<span class="lt-also">Also sees clients in <a href="/locations/{others[0].lower()}">{others[0]}</a></span>' if others else ''
     return f'''
         <article class="lt-card">
           <img src="{m['photo']}" alt="{full(m)}, {m['title']} at GLO Aesthetics + Wellness Lounge in {city}, FL" width="160" height="190" loading="lazy" decoding="async">
           <div>
             <h3><a href="/about#{slug(m)}">{m['name']}</a><span class="lt-creds">{', ' + m['credentials'] if m['credentials'] else ''}</span></h3>
             <div class="lt-title">{m['title']}</div>
-            {also}
             <a href="{m['book'][city]}" target="_blank" rel="noopener" class="lt-book">Book with {m['name'].split()[0]} in {city} &rarr;</a>
           </div>
         </article>'''
@@ -53,14 +50,6 @@ def card(m, city):
 def faq_answer(city):
     ms = at(city)
     a = f'{names(ms)} see{"s" if len(ms) == 1 else ""} clients at our {city} location. '
-    other = 'Palatka' if city == 'Ocala' else 'Ocala'
-    shared = [m for m in ms if other in m['locations']]
-    if shared and len(ms) == 1:
-        a += f'{ms[0]["name"].split()[0]} also sees clients in {other}. '
-    elif shared and len(shared) == len(ms):
-        a += f'{"Both" if len(ms) == 2 else "All of them"} also see clients in {other}. '
-    elif shared:
-        a += f'{names(shared)} also see{"s" if len(shared) == 1 else ""} clients in {other}. '
     return a + f'You can book {"any of them online" if len(ms) > 1 else "online"} for {city}, or call 352-559-8034 and we&rsquo;ll match you.'
 
 
@@ -74,7 +63,7 @@ def section(city):
                  f'{WORDS[len(ms)]} of our team see clients here &mdash; book with the person whose focus fits your goals, '
                  f'or let us match you at your consultation.')
     return f'''{START}
-  <section id="team" style="width:100%;background:{"#F3F0EA" if city == "Palatka" else "#FAF9F6"};scroll-margin-top:130px;">
+  <section id="team" style="width:100%;background:#FAF9F6;scroll-margin-top:130px;">
     <div class="glo-container" style="max-width:1140px;margin:0 auto;padding:90px 48px;">
       <div style="max-width:760px;margin-bottom:36px;">
         <h2 class="glo-h2" style="font-size:40px;line-height:1.2;color:#221F1B;margin-bottom:12px;">Who will I <span class="glo-accent">see</span> at our {city} location?</h2>
@@ -142,8 +131,6 @@ CSS = '''<style id="glo-lt-css">
   .lt-card h3 a{color:inherit;}
   .lt-creds{font-family:'Albert Sans',sans-serif;font-size:13px;letter-spacing:.06em;color:#B8894F;font-weight:600;}
   .lt-title{font-size:14.5px;color:#5C574E;margin-top:4px;}
-  .lt-also{display:block;font-size:13.5px;color:#8A8377;margin-top:6px;}
-  .lt-also a{color:#6B5435;text-decoration:underline;}
   .lt-book{display:inline-block;margin-top:12px;font-size:14.5px;color:#B8894F;font-weight:600;}
   @media (max-width:900px){.lt-grid{grid-template-columns:1fr;}}
   @media (max-width:480px){.lt-card{gap:16px;padding:16px;}.lt-card img{width:88px;height:105px;}.lt-card h3{font-size:20px;}}
@@ -152,16 +139,15 @@ CSS = '''<style id="glo-lt-css">
 
 
 def hub(s):
-    o, p = at('Ocala'), at('Palatka')
+    o = at('Ocala')
     founder = data['founder']['name']
-    new = (f'Founded by {founder}, GLO has two homes. In <a href="/locations/ocala" style="color:#B8894F;">Ocala</a>, '
-           f'you can book with {names(o)}. In <a href="/locations/palatka" style="color:#B8894F;">Palatka</a>, '
-           f'{names(p)} see clients too, so you can choose the location that&rsquo;s easier for you.')
+    new = (f'Founded by {founder}, GLO sees clients in <a href="/locations/ocala" style="color:#B8894F;">Ocala</a>, '
+           f'where you can book with {names(o)}.')
     return re.sub(r'(<section id="meet-team".*?<p[^>]*>).*?(</p>)', lambda m: m.group(1) + new + m.group(2), s, count=1, flags=re.S)
 
 
 if __name__ == '__main__':
-    for city in ('Ocala', 'Palatka'):
+    for city in ('Ocala',):
         location_page(city)
     f = 'locations/index.html'
     s = hub(open(f).read())
