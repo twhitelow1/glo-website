@@ -55,12 +55,17 @@
     },
     {
       "source": "/Location-Palatka",
-      "destination": "/locations/palatka",
+      "destination": "/locations/ocala",
       "permanent": true
     },
     {
       "source": "/Location-Palatka.html",
-      "destination": "/locations/palatka",
+      "destination": "/locations/ocala",
+      "permanent": true
+    },
+    {
+      "source": "/locations/palatka",
+      "destination": "/locations/ocala",
       "permanent": true
     },
     {

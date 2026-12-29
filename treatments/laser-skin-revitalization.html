@@ -74,10 +74,6 @@
     {
      "@type": "City",
      "name": "Ocala"
-    },
-    {
-     "@type": "City",
-     "name": "Palatka"
     }
    ],
    "offers": {
@@ -301,22 +297,6 @@
 </style>
 <style id="glo-locdd-css">.dd-loc{transition:background .18s ease;}.dd-loc:hover{background:#EFE9E1;}.dd-loc:hover span:first-child{color:#B8894F !important;}</style>
 <link rel="stylesheet" href="/assets/site.css">
-<style id="glo-locbook-css">
-  .lb-switch{display:flex;justify-content:center;gap:0;margin:0 auto 34px;width:max-content;border:1px solid #D9CFC0;border-radius:999px;padding:4px;background:#FFFFFF;}
-  .lb-switch button{all:unset;cursor:pointer;padding:11px 26px;border-radius:999px;font-family:'Albert Sans',sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#6B5435;}
-  .lb-switch button[aria-selected="true"]{background:#6B5435;color:#FAF9F6;}
-  .lb-switch button:focus-visible{outline:2px solid #B8894F;outline-offset:2px;}
-  .lb-panel + .lb-panel{margin-top:56px;}
-  .lb-panel-title{font-family:'Newsreader',Georgia,serif;font-size:28px;color:#221F1B;text-align:center;margin:0 0 6px;}
-  .lb-panel-addr{text-align:center;font-size:15px;color:#8A8377;margin:0 0 28px;}
-  html.glo-lb .lb-panel-title{display:none;}
-  html.glo-lb .lb-panel + .lb-panel{margin-top:0;}
-  html.glo-lb .lb-panel[hidden]{display:none;}
-  .bk-btn{white-space:nowrap;}
-  .loc-book{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px;}
-  .loc-book a{margin-top:0 !important;}
-  .loc-note{margin:14px 0 0;font-size:14px;color:inherit;opacity:.8;}
-</style>
 </head>
 <body>
 
@@ -399,7 +379,7 @@
         <a href="/financing" class="nav-link">Financing</a>
         <div class="has-dropdown">
           <a href="/locations" class="nav-link" style="display:flex;align-items:center;gap:5px;">
-            Locations
+            Location
             <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg>
           </a>
           <div class="dropdown-panel" style="background:#FAF9F6;border:1px solid #E6E1D6;border-radius:10px;box-shadow:0 26px 52px rgba(34,31,27,0.16);padding:18px;display:flex;flex-direction:column;gap:4px;min-width:280px;z-index:50;">
@@ -407,11 +387,6 @@
               <span style="display:block;font-size:17px;font-weight:700;color:#221F1B;line-height:1.3;">Ocala, FL</span>
               <span style="display:block;font-size:14px;font-weight:400;color:#8A8377;line-height:1.5;margin-top:2px;">1925 SW 18th Ct, Unit 109</span>
             </a>
-            <a href="/locations/palatka" class="dd-loc" style="display:block;padding:12px 14px;border-radius:8px;">
-              <span style="display:block;font-size:17px;font-weight:700;color:#221F1B;line-height:1.3;">Palatka, FL</span>
-              <span style="display:block;font-size:14px;font-weight:400;color:#8A8377;line-height:1.5;margin-top:2px;">210 St Johns Ave</span>
-            </a>
-            <a href="/locations" class="dd-cat" style="display:block;margin-top:6px;padding:12px 14px 4px;border-top:1px solid #E6E1D6;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;font-weight:700;color:#B8894F;">All Locations &rarr;</a>
           </div>
         </div>
         <a href="/#contact" class="nav-link">Contact</a>
@@ -433,9 +408,8 @@
         <a href="/treatments" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">All Treatments</a>
         <a href="/membership-programs" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">Memberships</a>
         <a href="/financing" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">Financing</a>
-        <a href="/locations" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">Locations</a>
+        <a href="/locations" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">Location</a>
         <a href="/locations/ocala" class="nav-link" onclick="toggleMobileMenu()" style="padding:11px 0 11px 18px;font-size:16px;font-weight:600;color:#5C574E;border-bottom:1px solid #E6E1D6;">Ocala, FL</a>
-        <a href="/locations/palatka" class="nav-link" onclick="toggleMobileMenu()" style="padding:11px 0 11px 18px;font-size:16px;font-weight:600;color:#5C574E;border-bottom:1px solid #E6E1D6;">Palatka, FL</a>
         <a href="/#contact" class="nav-link" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;border-bottom:1px solid #E6E1D6;">Contact</a>
         <a href="tel:+13525598034" onclick="toggleMobileMenu()" style="padding:14px 0;font-size:18px;font-weight:700;color:#B8894F;border-bottom:1px solid #E6E1D6;">Call 352-559-8034</a>
         <a href="/#book" class="btn-primary" onclick="toggleMobileMenu()" style="display:block;text-align:center;margin-top:20px;background:#B8894F;color:#FAF9F6;padding:15px;border-radius:2px;font-size:13px;letter-spacing:0.1em;font-weight:500;text-transform:uppercase;">Book a Consultation</a>
@@ -611,7 +585,6 @@
         Pricing varies by platform and area: CoolPeel from $200 (eye area) and Tetra CO2 from $800 (neck). Motus Laser Facial pricing is confirmed at your consultation. Many clients do 1–3 sessions spaced 4–6 weeks apart.
       </p>
       <a href="https://gloocala.janeapp.com/locations/ocala-location-glo-aesthetics-wellness-lounge/book#/discipline/5/treatment/49" target="_blank" rel="noopener" class="btn-primary" style="display:inline-block;margin-top:32px;background:#B8894F;color:#221F1B;padding:16px 38px;border-radius:2px;font-size:13px;letter-spacing:0.1em;font-weight:500;text-transform:uppercase;">Book a Laser Consultation</a>
-      <p class="loc-note">Offered at our Ocala location.</p>
     </div>
   </div>
 
@@ -688,7 +661,7 @@
     <div class="glo-footer-top">
       <div class="glo-footer-brand">
         <a href="/" aria-label="GLO Aesthetics + Wellness Lounge home"><img src="/assets/glo-logo.png" alt="GLO Aesthetics + Wellness Lounge" width="160" height="72" style="height:72px;width:auto;display:block;" loading="lazy"></a>
-        <p>A medical aesthetics &amp; wellness med spa in Ocala and Palatka, FL &mdash; where every plan starts with listening to you.</p>
+        <p>A medical aesthetics &amp; wellness med spa in Ocala, FL &mdash; where every plan starts with listening to you.</p>
         <a href="/#book" class="glo-footer-book">Book a Consultation</a>
       </div>
       <nav aria-label="Treatments">
@@ -716,13 +689,12 @@
       <div>
         <h3>Visit Us</h3>
         <div class="glo-footer-loc"><strong><a href="/locations/ocala">Ocala</a></strong><p>1925 SW 18th Ct, Unit 109<br>Ocala, FL 34471<br>Mon, Tue, Thu, Fri&nbsp;9am&ndash;5pm &middot; Wed&nbsp;9am&ndash;6pm<br>Sat &amp; Sun by appointment</p></div>
-        <div class="glo-footer-loc"><strong><a href="/locations/palatka">Palatka</a></strong><p>210 St Johns Ave<br>Palatka, FL 32177</p></div>
         <p style="margin-top:18px;"><a href="tel:+13525598034">352-559-8034</a><br><a href="mailto:info@gloocala.com">info@gloocala.com</a></p>
       </div>
     </div>
     <div class="glo-footer-bottom">
       <span>&copy; 2026 GLO Aesthetics + Wellness Lounge. All rights reserved.</span>
-      <span><a href="/about">About &amp; Team</a> &nbsp;&middot;&nbsp; <a href="/reviews">Reviews</a> &nbsp;&middot;&nbsp; <a href="/locations">Locations</a> &nbsp;&middot;&nbsp; <a href="/#faq">FAQs</a> &nbsp;&middot;&nbsp; <a href="/#book">Book Online</a></span>
+      <span><a href="/about">About &amp; Team</a> &nbsp;&middot;&nbsp; <a href="/reviews">Reviews</a> &nbsp;&middot;&nbsp; <a href="/locations">Location</a> &nbsp;&middot;&nbsp; <a href="/#faq">FAQs</a> &nbsp;&middot;&nbsp; <a href="/#book">Book Online</a></span>
     </div>
     <p class="glo-footer-legal">THE PATIENT AND ANY OTHER PERSON RESPONSIBLE FOR PAYMENT HAS A RIGHT TO REFUSE TO PAY, CANCEL PAYMENT, OR BE REIMBURSED FOR PAYMENT FOR ANY OTHER SERVICE, EXAMINATION, OR TREATMENT THAT IS PERFORMED AS A RESULT OF AND WITHIN 72 HOURS OF RESPONDING TO THE ADVERTISEMENT FOR THE FREE, DISCOUNTED FEE, OR REDUCED FEE SERVICE, EXAMINATION, OR TREATMENT.</p>
   </footer>

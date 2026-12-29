@@ -87,7 +87,7 @@ def locations_team(s):
       <figure><img src="{g['src']}" alt="{g['alt']}" width="{g['width']}" height="{g['height']}" loading="lazy" decoding="async"></figure>
       <div>
         <h2 class="glo-h2" style="font-size:40px;line-height:1.2;color:#221F1B;margin-bottom:16px;">Who will I <span class="glo-accent">meet</span> at GLO?</h2>
-        <p style="font-size:17.5px;line-height:1.8;color:#5C574E;margin:0 0 16px;">Founded by Renee Porter, GLO has two homes. In Ocala, you can book with McKenzie McCalla, Sundee Bass and Baily Bellamy. In Palatka, Sundee Bass and Baily Bellamy see clients too.</p>
+        <p style="font-size:17.5px;line-height:1.8;color:#5C574E;margin:0 0 16px;">Founded by Renee Porter, GLO sees clients in Ocala, where you can book with McKenzie McCalla, Sundee Bass and Baily Bellamy.</p>
         <p style="font-size:17.5px;line-height:1.8;color:#5C574E;margin:0 0 26px;">Every visit starts with listening. Book with the provider whose focus fits your goals, or let us match you at your consultation.</p>
         <a href="/about#team" class="btn-outline" style="display:inline-block;border:1px solid #221F1B;color:#221F1B;padding:15px 30px;border-radius:2px;font-size:13px;letter-spacing:0.1em;font-weight:500;text-transform:uppercase;">Meet Our Team</a>
       </div>
@@ -198,7 +198,6 @@ SWAPS = [
     ('index.html', '/assets/ocala/laser-room.webp', 0, '/assets/ai/glo-1891efea-b54a-4bf1-bb8d-31cc993f5b4d.webp', AI + 'Baily Bellamy performing an Everesse treatment in a private room', 'center 30%', 1600, 2000, False),
     ('financing.html', '/assets/ocala/facial-room.webp', 0, '/assets/ai/glo-872b5a58-7e3d-423d-91ca-b6e05bae034a.webp', AI + 'Baily Bellamy walking a client through monthly payment options on a tablet', 'center 25%', 1600, 2000, True),
     ('reviews.html', '/assets/ocala/lounge.webp', 0, '/assets/ai/glo-ee0111c8-4adc-4430-8583-629ceef7f1f6.webp', AI + 'Sundee Bass laughing with a happy client after her appointment', 'center 25%', 1600, 2000, True),
-    ('locations/palatka.html', '/assets/ai/glo-d9e4d660-1b3a-42f6-9dc6-df4028ebe8bf.webp', 0, '/assets/ai/glo-b644410c-5ac9-4a5c-a2c3-0e61a6b7ff0c.webp', AI + 'Baily Bellamy and Sundee Bass, who see clients at GLO in Palatka', 'center 20%', 1600, 2000, True),
     ('membership-programs.html', '/assets/ocala/facial-room.webp', 0, '/assets/ai/glo-52879d92-ee42-4642-9cb3-dd92c132cb5b.webp', AI + 'Sundee Bass beginning a client\'s monthly Signature Facial', 'center 25%', 1600, 2000, True),
     ('membership-programs.html', '/assets/ocala/lounge-retail.webp', 0, '/assets/ai/glo-18aaa743-7f4e-4649-a4c1-ee8b9c4e4fa4.webp', AI + 'Sundee Bass performing gua sha sculpting massage during a Signature Facial', 'center 30%', 1600, 2000, False),
     ('skin-services.html', '/assets/ai/glo-175e4678-0ae9-4464-8168-4d4a5e763ed7.webp', 0, '/assets/ai/glo-1f9b1f1d-d855-48ea-b9b0-17f8fb938f89.webp', AI + 'McKenzie McCalla and Sundee Bass with the Tetra Pro CO2 laser and Everesse system', 'center 25%', 1600, 2000, True),

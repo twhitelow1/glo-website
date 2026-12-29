@@ -45,7 +45,7 @@ for f in files:
     if re.search(r'\[(TBD|Confirm)', s):
         errors.append(f'{f}: placeholder text on an indexable page (set noindex until confirmed)')
     h1 = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S).group(1)))
-    if not re.search(r'Ocala|Palatka', h1):
+    if not re.search(r'Ocala', h1):
         warnings.append(f'{f}: H1 has no city ({h1.strip()})')
     if f.startswith('treatments/') or f in ('injectables.html', 'skin-services.html', 'wellness.html'):
         for need, label in (('glo-answer', 'direct-answer paragraph'), ('glo-updated', 'Updated line'), ('FAQPage', 'FAQPage schema'), ('BreadcrumbList', 'BreadcrumbList schema')):

@@ -9,11 +9,11 @@ from glo_page import *  # noqa
 PATH, URL = '/reviews', SITE + '/reviews'
 IMG_HERO = SITE + '/assets/ocala/lounge.jpg'
 TITLE = 'GLO Med Spa Reviews in Ocala, FL | GLO Aesthetics'
-META = 'Read real Google reviews from GLO Aesthetics + Wellness Lounge clients in Ocala and Palatka, FL, then book a no-pressure consultation to start your plan.'
+META = 'Read real Google reviews from GLO Aesthetics + Wellness Lounge clients in Ocala, FL, then book a no-pressure consultation to start your plan.'
 GOOGLE = 'https://www.google.com/maps/search/?api=1&query=GLO+Aesthetics+%2B+Wellness+Lounge+1925+SW+18th+Ct+Ocala+FL'
 
 answer = ('These are real reviews from GLO Aesthetics + Wellness Lounge clients, shown live from Google and updated as new ones arrive. '
-          'Clients visit us in Ocala and Palatka, FL for injectables, laser and skin treatments, facials and medical wellness. '
+          'Clients visit us in Ocala, FL for injectables, laser and skin treatments, facials and medical wellness. '
           'Read their words, then book a no-pressure consultation of your own.')
 
 crumbs = [('Home', '/'), ('Reviews', '/reviews')]
@@ -42,7 +42,7 @@ body += f'''
           <li><a href="/skin-services" {LINK}>Skin services: lasers, facials and microneedling &rarr;</a></li>
           <li><a href="/wellness" {LINK}>Medical wellness: weight loss, hormones and peptides &rarr;</a></li>
           <li><a href="/about#team" {LINK}>Meet the team behind the reviews &rarr;</a></li>
-          <li><a href="/locations" {LINK}>Find us in Ocala or Palatka &rarr;</a></li>
+          <li><a href="/locations" {LINK}>Find us in Ocala &rarr;</a></li>
         </ul>
       </div>
     </div>

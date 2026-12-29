@@ -1,6 +1,6 @@
 # GLO website — rules for every change
 
-Static HTML site for GLO Aesthetics + Wellness Lounge (med spa, Ocala and Palatka, FL), hosted on Vercel.
+Static HTML site for GLO Aesthetics + Wellness Lounge (med spa, Ocala, FL), hosted on Vercel.
 Built by DubLow Digital. SEO (Google) and AEO/GEO (ChatGPT, Gemini, Perplexity, AI Overviews) are requirements,
 not extras: **no page ships unless it meets the page standard below**, and all copy is written for both search and people.
 

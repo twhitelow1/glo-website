@@ -56,13 +56,12 @@ groups = [
 lines = [
     '# GLO Aesthetics + Wellness Lounge',
     '',
-    '> Medical spa in Ocala and Palatka, Florida offering injectables (Xeomin, Daxxify, dermal filler), '
+    '> Medical spa in Ocala, Florida offering injectables (Xeomin, Daxxify, dermal filler), '
     'laser and radiofrequency skin treatments (Tetra CO2, Motus, Everesse), facials, chemical peels, microneedling, '
     'laser hair removal and medical wellness (hormone replacement, peptide therapy, medical weight loss, IV hydration). '
     'Treatments are performed by licensed providers under the direction of a Florida-licensed Medical Director.',
     '',
     '- Ocala: 1925 SW 18th Ct, Unit 109, Ocala, FL 34471',
-    '- Palatka: 210 St Johns Ave, Palatka, FL 32177',
     '- Phone: 352-559-8034 · Email: info@gloocala.com',
     f'- Book online: {BOOK}',
     f'- Home: {SITE}/',
